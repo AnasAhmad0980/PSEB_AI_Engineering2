@@ -79,8 +79,8 @@ Tested on Python 3.12 (`macOS` and `Ubuntu` GitHub Actions runner). Because the 
 
 ### 1. Clone & Install Pinned Dependencies
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
-cd pseb_assignment_2
+git clone https://github.com/AnasAhmad0980/PSEB_AI_Engineering2.git
+cd PSEB_AI_Engineering2
 
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
