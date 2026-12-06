@@ -1,0 +1,17 @@
+# Ownership rules for automatic pull-request review requests (Part C2)
+# Default owner for repository structure and docs
+*                       @AnasAhmad0980
+
+# Data contracts, schema, cleaning rules and quality gate require data owner sign-off
+/src/cleaning.py        @AnasAhmad0980
+/src/validation.py      @AnasAhmad0980
+/docs/schema.md         @AnasAhmad0980
+/sql/                   @AnasAhmad0980
+
+# Feature definitions, model training and inference CLI require ML owner sign-off
+/src/features.py        @AnasAhmad0980
+/src/run_part_b.py      @AnasAhmad0980
+/src/predict.py         @AnasAhmad0980
+
+# CI pipeline and branch rules require repo maintainer review
+/.github/               @AnasAhmad0980

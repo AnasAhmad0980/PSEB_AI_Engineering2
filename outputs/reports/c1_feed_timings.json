@@ -1,0 +1,27 @@
+{
+  "graph_size": {
+    "users": 1500,
+    "follows_approx": 45000,
+    "posts": 120000
+  },
+  "explain_plan_without_index": [
+    "SCAN f",
+    "BLOOM FILTER ON p (author_id=?)",
+    "SEARCH p USING AUTOMATIC COVERING INDEX (author_id=?)",
+    "USE TEMP B-TREE FOR ORDER BY"
+  ],
+  "explain_plan_with_index": [
+    "SEARCH f USING COVERING INDEX idx_follows_follower (follower_id=?)",
+    "SEARCH p USING INDEX idx_posts_author_created (author_id=?)",
+    "USE TEMP B-TREE FOR ORDER BY"
+  ],
+  "chronological_feed_ms_without_index": 421.293,
+  "chronological_feed_ms_with_index": 0.101,
+  "chronological_speedup_x": 4163.0,
+  "ranker_ms_without_index": 32.922,
+  "ranker_ms_with_index": 1.905,
+  "ranker_ms_with_cache_hit": 0.0215,
+  "ranker_index_speedup_x": 17.3,
+  "ranker_cache_speedup_vs_indexed_x": 88.5,
+  "demo_viewer_id": 45
+}
