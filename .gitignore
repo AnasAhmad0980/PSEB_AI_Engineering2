@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.ipynb_checkpoints/
+# assignment brief from the instructor (not my work)
+Assignment*.pdf
+# temporary corrupted copies made by the quality-gate demo
+data/tmp/

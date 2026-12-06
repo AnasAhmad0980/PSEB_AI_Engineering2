@@ -1,0 +1,46 @@
+column,inferred_type,missing,missing_pct,n_unique,examples,meaning,unit_format,allowed_values_rule
+unique_key,integer,0,0.0,64281,56470721; 58534130; 58534117,ID of the service request,integer ID,"unique, not null"
+created_date,datetime,0,0.0,52833,2023-01-09T07:00:00.000; 2023-07-07T21:12:00.000; 2023-07-07T21:14:00.000,When the request was created,"local NYC time, ISO 8601",not null
+closed_date,datetime,1279,2.0,50277,2023-10-04T00:00:00.000; 2023-10-05T00:00:00.000; 2023-10-06T00:00:00.000,When the request was closed,"local NYC time, ISO 8601",>= created_date; null if still open
+agency,text,0,0.0,14,NYPD; HPD; DSNY,Agency code responsible,code,"e.g. NYPD, HPD, DSNY, DOT, DEP"
+agency_name,text,0,0.0,14,New York City Police Departmen; Department of Housing Preserva; Department of Sanitation,Full agency name,text,1:1 with agency (dropped)
+complaint_type,text,0,0.0,178,Illegal Parking; Noise - Residential; HEAT/HOT WATER,Top-level complaint category,text,"~180 categories, not null"
+descriptor,text,710,1.1,732,Loud Music/Party; ENTIRE BUILDING; Blocked Hydrant,Sub-category of the complaint,text,depends on complaint_type
+descriptor_2,text,32478,50.5,635,N/A; NO HEAT; NO HEAT AND NO HOT WATER,Second-level detail (newer field),text,mostly empty (dropped)
+location_type,text,7697,12.0,102,Street/Sidewalk; RESIDENTIAL BUILDING; Street,Type of place,text,inconsistent spellings (standardised)
+incident_zip,integer,726,1.1,211,11226; 10457; 10468,ZIP code of incident,5-digit text,10000-11697 (NYC)
+incident_address,text,2388,3.7,36471,78-15 PARSONS BOULEVARD; 82-68 164 STREET; 1000 5 AVENUE,House number + street,text,free text
+street_name,text,2389,3.7,4871,BROADWAY; 5 AVENUE; GRAND CONCOURSE,Street name,text,free text (dropped)
+cross_street_1,text,17587,27.4,5908,BROADWAY; 3 AVENUE; 5 AVENUE,Cross street 1,text,free text (dropped)
+cross_street_2,text,17568,27.3,5979,BROADWAY; DEAD END; 2 AVENUE,Cross street 2,text,free text (dropped)
+intersection_street_1,text,20425,31.8,4501,BROADWAY; 3 AVENUE; 5 AVENUE,Intersection street 1,text,free text (dropped)
+intersection_street_2,text,20389,31.7,4708,BROADWAY; DEAD END; 2 AVENUE,Intersection street 2,text,free text (dropped)
+address_type,text,347,0.5,5,ADDRESS; INTERSECTION; BLOCKFACE,How the location was given,category,"ADDRESS, INTERSECTION, BLOCKFACE, PLACENAME, UNRECOGNIZED"
+city,text,3190,5.0,54,BROOKLYN; BRONX; NEW YORK,City / neighbourhood name,text,mixed neighbourhood + borough names
+landmark,text,24984,38.9,4056,BROADWAY; 5 AVENUE; 7 AVENUE,Landmark / street name,text,free text (dropped)
+facility_type,text,60241,93.7,2,N/A; DSNY Garage,Facility type,category,>99% empty (dropped)
+status,text,0,0.0,7,Closed; In Progress; Pending,Current status,category,"Closed, In Progress, Pending, Open, Assigned, Started, Unspecified"
+due_date,datetime,64064,99.7,158,2023-11-14T08:07:00.000; 2023-02-22T14:31:15.000; 2024-03-28T02:22:24.000,Agency due date,ISO 8601,">99% empty, outcome field (dropped)"
+resolution_description,text,2503,3.9,466,The Police Department responde; The Police Department responde; The Department of Housing Pres,What the agency did,text,OUTCOME field - leaks target
+resolution_action_updated_date,datetime,494,0.8,41653,2023-02-27T00:00:00.000; 2023-01-11T00:00:00.000; 2023-01-10T00:00:00.000,Last resolution update,ISO 8601,OUTCOME field - leaks target
+community_board,text,0,0.0,77,12 MANHATTAN; 04 BRONX; 01 BROOKLYN,Community board,'NN BOROUGH',59 boards + 'Unspecified'
+council_district,integer,1429,2.2,51,14; 09; 15,City council district,integer,1-51 (dropped)
+police_precinct,text,0,0.0,78,Precinct 44; Precinct 114; Precinct 75,Police precinct,text,'Precinct NN' (dropped)
+bbl,integer,7314,11.4,31355,4114340007; 4068290001; 4068580001,Borough-Block-Lot tax ID,10-digit number,dropped
+borough,text,0,0.0,6,BROOKLYN; QUEENS; MANHATTAN,Borough,category,"BRONX, BROOKLYN, MANHATTAN, QUEENS, STATEN ISLAND"
+x_coordinate_state_plane,integer,1038,1.6,29378,1037000; 1038740; 994623,X coordinate,"feet, NY State Plane (NAD83)",dropped - duplicate of longitude
+y_coordinate_state_plane,integer,1019,1.6,32306,202363; 200651; 222956,Y coordinate,"feet, NY State Plane (NAD83)",dropped - duplicate of latitude
+open_data_channel_type,text,0,0.0,5,ONLINE; PHONE; MOBILE,How the request was submitted,category,"ONLINE, PHONE, MOBILE, UNKNOWN, OTHER"
+park_facility_name,text,0,0.0,164,Unspecified; N/A; Central Park,Park name,text,mostly 'Unspecified' (dropped)
+park_borough,text,0,0.0,6,BROOKLYN; QUEENS; MANHATTAN,Borough (park field),category,copy of borough (dropped)
+vehicle_type,text,64265,100.0,2,Car Service; Ambulette / Paratransit,Vehicle type (taxi),category,>99% empty (dropped)
+taxi_company_borough,text,64239,99.9,5,MANHATTAN; BROOKLYN; BRONX,Taxi company borough,category,>99% empty (dropped)
+taxi_pick_up_location,text,63581,98.9,566,"JOHN F KENNEDY AIRPORT, QUEENS; LA GUARDIA AIRPORT, QUEENS (EA; 4 RIVERSIDE DRIVE, MANHATTAN (",Taxi pick-up location,text,>99% empty (dropped)
+bridge_highway_name,text,63889,99.4,48,1; R; F,Bridge / highway name,text,>99% empty (dropped)
+bridge_highway_direction,text,64053,99.6,87,East/Long Island Bound; 1 Uptown & The Bronx; 1 Downtown,Bridge / highway direction,text,>99% empty (dropped)
+road_ramp,text,64136,99.8,35,Roadway; Ramp; 73 St & 37 Rd,Road or ramp,category,>99% empty (dropped)
+bridge_highway_segment,text,63889,99.4,93,Platform; Mezzanine; Entrance,Bridge / highway segment,text,>99% empty (dropped)
+latitude,float,1038,1.6,38329,40.72195913199264; 40.71724956934783; 40.77863290127972,Latitude,degrees (WGS84),40.49 - 40.92
+longitude,float,1038,1.6,38329,-73.80969682426189; -73.80343340538089; -73.96254609596876,Longitude,degrees (WGS84),-74.27 - -73.68
+location,text,1038,1.6,38329,POINT (-73.809696824262 40.721; POINT (-73.803433405381 40.717; POINT (-73.962546095969 40.778,'POINT (lon lat)' text,WKT,duplicate of lat/lon (dropped)
+source_file,text,0,0.0,7,nyc311_2023-10-03.csv.gz; nyc311_2023-08-17.csv.gz; nyc311_2023-07-07.csv.gz,Raw file the row came from (added by loader),file name,lineage only
