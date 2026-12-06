@@ -12,3 +12,5 @@ data/tmp/
 # large files rebuilt by `python -m src.run_part_a` (see README)
 data/cleaned/nyc311_clean.csv
 data/cleaned/nyc311.sqlite
+# local Word submission report for LMS portal upload
+Submission_Writeup_*.docx
