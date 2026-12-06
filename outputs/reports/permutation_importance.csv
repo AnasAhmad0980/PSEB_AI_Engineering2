@@ -1,0 +1,14 @@
+feature,roc_auc_drop_mean,roc_auc_drop_std
+agency,0.30524,0.0067
+complaint_type,0.02808,0.00093
+descriptor,0.01412,0.0004
+borough,0.00272,0.00027
+location_type,0.00267,0.00088
+incident_zip,0.00187,0.00046
+address_type,0.00078,0.00015
+community_board,0.00075,0.0002
+latitude,0.00038,0.00012
+open_data_channel_type,0.00023,0.00015
+created_date,0.00018,0.00017
+city,0.00014,0.00041
+longitude,8e-05,0.00011
