@@ -1,0 +1,61 @@
+{
+  "run_timestamp_utc": "2026-12-06T10:24:57Z",
+  "raw_rows": 64281,
+  "raw_columns": 45,
+  "raw_files": [
+    "nyc311_2023-01-09.csv.gz",
+    "nyc311_2023-02-25.csv.gz",
+    "nyc311_2023-04-05.csv.gz",
+    "nyc311_2023-05-21.csv.gz",
+    "nyc311_2023-07-07.csv.gz",
+    "nyc311_2023-08-17.csv.gz",
+    "nyc311_2023-10-03.csv.gz"
+  ],
+  "quality_gate": {
+    "threshold": 0.9,
+    "raw_row_pass_rate": 0.7957,
+    "passed": false
+  },
+  "raw_checks": {
+    "unique_key_not_null": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "unique_key_unique": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "created_date_is_datetime": {
+      "failed": 3214,
+      "pass_rate": 0.95
+    },
+    "closed_after_created": {
+      "failed": 3377,
+      "pass_rate": 0.9475
+    },
+    "complaint_type_not_null": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "borough_allowed": {
+      "failed": 3366,
+      "pass_rate": 0.9476
+    },
+    "zip_is_5_digits": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "latitude_in_nyc": {
+      "failed": 3214,
+      "pass_rate": 0.95
+    },
+    "longitude_in_nyc": {
+      "failed": 3214,
+      "pass_rate": 0.95
+    },
+    "status_allowed": {
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  }
+}
