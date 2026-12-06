@@ -1,0 +1,6 @@
+open_data_channel_type,requests,median_hours,pct_within_24h
+ONLINE,27109,5.72,58.7
+PHONE,19461,42.11,43.3
+MOBILE,11533,1.16,83.9
+UNKNOWN,4702,70.77,38.2
+OTHER,4,2.25,75.0

@@ -1,0 +1,124 @@
+{
+  "run_timestamp_utc": "2026-12-06T08:39:52Z",
+  "raw_rows": 64281,
+  "raw_columns": 45,
+  "raw_files": [
+    "nyc311_2023-01-09.csv.gz",
+    "nyc311_2023-02-25.csv.gz",
+    "nyc311_2023-04-05.csv.gz",
+    "nyc311_2023-05-21.csv.gz",
+    "nyc311_2023-07-07.csv.gz",
+    "nyc311_2023-08-17.csv.gz",
+    "nyc311_2023-10-03.csv.gz"
+  ],
+  "quality_gate": {
+    "threshold": 0.9,
+    "raw_row_pass_rate": 0.9946,
+    "passed": true
+  },
+  "raw_checks": {
+    "unique_key_not_null": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "unique_key_unique": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "created_date_is_datetime": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "closed_after_created": {
+      "failed": 184,
+      "pass_rate": 0.9971
+    },
+    "complaint_type_not_null": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "borough_allowed": {
+      "failed": 165,
+      "pass_rate": 0.9974
+    },
+    "zip_is_5_digits": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "latitude_in_nyc": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "longitude_in_nyc": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "status_allowed": {
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  },
+  "clean_rows": 62809,
+  "clean_columns": 20,
+  "rows_removed_total": 1472,
+  "duplicate_keys_removed": 0,
+  "duplicate_submissions_removed": 1039,
+  "rows_rejected": 433,
+  "rejected_by_reason": {
+    "closed_without_closed_date": 271,
+    "closed_before_created": 162
+  },
+  "clean_row_pass_rate": 1.0,
+  "clean_checks": {
+    "unique_key_unique": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "created_date_not_null": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "created_date_is_datetime": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "closed_after_created": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "resolution_hours_non_negative": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "borough_allowed_or_missing": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "channel_allowed": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "zip_in_nyc_range": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "latitude_in_nyc": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "longitude_in_nyc": {
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "status_allowed": {
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  },
+  "location_type_categories_raw": 102,
+  "location_type_categories_clean": 81,
+  "resolution_outliers_flagged_over_90_days": 2828,
+  "requests_still_open": 1004,
+  "closed_at_exact_midnight_pct": 5.5,
+  "created_at_exact_midnight_pct": 0.08
+}

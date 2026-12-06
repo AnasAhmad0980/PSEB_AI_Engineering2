@@ -13,6 +13,7 @@ import pandas as pd
 
 from src import config
 from src.load import load_raw
+from src.utils import to_markdown
 
 # column -> (meaning, unit / format, allowed values or rule)
 DESCRIPTIONS = {
@@ -96,16 +97,6 @@ def profile(raw: pd.DataFrame) -> pd.DataFrame:
             "allowed_values_rule": allowed,
         })
     return pd.DataFrame(rows)
-
-
-def to_markdown(table: pd.DataFrame) -> str:
-    """Render a DataFrame as a GitHub markdown table (no extra dependency)."""
-    cols = list(table.columns)
-    lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
-    for _, row in table.iterrows():
-        cells = [str(v).replace("|", "/") for v in row]
-        lines.append("| " + " | ".join(cells) + " |")
-    return "\n".join(lines)
 
 
 def main() -> None:

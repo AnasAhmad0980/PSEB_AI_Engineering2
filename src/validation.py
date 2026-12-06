@@ -170,5 +170,5 @@ def quality_gate(pass_rate: float, threshold: float = config.QUALITY_GATE_THRESH
     if pass_rate < threshold:
         raise QualityGateError(
             f"QUALITY GATE FAILED: only {pass_rate:.1%} of raw rows passed validation "
-            f"(threshold {threshold:.0%}). Inspect outputs/reports/metrics.json."
+            f"(threshold {threshold:.0%}). See the metrics file for the failing checks."
         )
